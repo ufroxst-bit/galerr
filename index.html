@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perjalanan Kita</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Ambient Falling Petals Layer -->
+    <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
+
+    <!-- Opening Screen with Blooming SVG Flowers -->
+    <div id="welcomeScreen" class="welcome-overlay">
+      <div class="welcome-glow" aria-hidden="true"></div>
+
+      <!-- Blooming Botanical Bouquet SVG -->
+      <div class="bloom-stage" aria-hidden="true">
+        <svg
+          class="bloom-svg"
+          viewBox="0 0 420 260"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="petalPink" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffe4ef" />
+              <stop offset="55%" stop-color="#f7a8c4" />
+              <stop offset="100%" stop-color="#c95d8c" />
+            </radialGradient>
+            <radialGradient id="petalRose" cx="50%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#ffdce6" />
+              <stop offset="50%" stop-color="#f28cb1" />
+              <stop offset="100%" stop-color="#b44374" />
+            </radialGradient>
+            <radialGradient id="petalLavender" cx="50%" cy="25%" r="75%">
+              <stop offset="0%" stop-color="#f3e8ff" />
+              <stop offset="55%" stop-color="#c4b5fd" />
+              <stop offset="100%" stop-color="#7c3aed" />
+            </radialGradient>
+            <radialGradient id="flowerCenter" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef3c7" />
+              <stop offset="65%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#92400e" />
+            </radialGradient>
+            <linearGradient id="stemGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#1f3a34" />
+              <stop offset="100%" stop-color="#4e8a73" />
+            </linearGradient>
+            <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#22443b" />
+              <stop offset="100%" stop-color="#5ca084" />
+            </linearGradient>
+          </defs>
+
+          <!-- Stems -->
+          <path
+            class="stem stem-center"
+            d="M210 255 C210 205, 206 165, 210 112"
+            stroke="url(#stemGrad)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <path
+            class="stem stem-left"
+            d="M204 255 C192 210, 162 175, 128 138"
+            stroke="url(#stemGrad)"
+            stroke-width="2.8"
+            stroke-linecap="round"
+          />
+          <path
+            class="stem stem-right"
+            d="M216 255 C228 210, 260 175, 294 136"
+            stroke="url(#stemGrad)"
+            stroke-width="2.8"
+            stroke-linecap="round"
+          />
+          <path
+            class="stem stem-far-left"
+            d="M198 255 C178 228, 134 205, 86 184"
+            stroke="url(#stemGrad)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+          <path
+            class="stem stem-far-right"
+            d="M222 255 C242 228, 286 205, 336 182"
+            stroke="url(#stemGrad)"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+
+          <!-- Leaves -->
+          <g class="leaf leaf-1">
+            <path
+              d="M207 205 C178 196, 158 180, 150 164 C174 166, 198 180, 207 205 Z"
+              fill="url(#leafGrad)"
+            />
+          </g>
+          <g class="leaf leaf-2">
+            <path
+              d="M213 196 C242 186, 262 170, 272 154 C246 158, 224 172, 213 196 Z"
+              fill="url(#leafGrad)"
+            />
+          </g>
+          <g class="leaf leaf-3">
+            <path
+              d="M180 222 C152 224, 132 216, 118 205 C140 198, 166 204, 180 222 Z"
+              fill="url(#leafGrad)"
+            />
+          </g>
+          <g class="leaf leaf-4">
+            <path
+              d="M240 222 C268 224, 288 216, 302 205 C280 198, 254 204, 240 222 Z"
+              fill="url(#leafGrad)"
+            />
+          </g>
+
+          <!-- Center Main Flower (Pink Blossom) -->
+          <g class="flower flower-center" transform="translate(210, 102)">
+            <g class="petals-outer">
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(0)" />
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(60)" />
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(120)" />
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(180)" />
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(240)" />
+              <ellipse cx="0" cy="-30" rx="18" ry="30" fill="url(#petalPink)" transform="rotate(300)" />
+            </g>
+            <g class="petals-inner">
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(30)" />
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(90)" />
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(150)" />
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(210)" />
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(270)" />
+              <ellipse cx="0" cy="-19" rx="12" ry="20" fill="url(#petalRose)" transform="rotate(330)" />
+            </g>
+            <circle class="center-core" cx="0" cy="0" r="10" fill="url(#flowerCenter)" />
+          </g>
+
+          <!-- Left Lavender Flower -->
+          <g class="flower flower-left" transform="translate(124, 130)">
+            <g class="petals-outer">
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalLavender)" transform="rotate(0)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalLavender)" transform="rotate(72)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalLavender)" transform="rotate(144)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalLavender)" transform="rotate(216)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalLavender)" transform="rotate(288)" />
+            </g>
+            <circle class="center-core" cx="0" cy="0" r="7.5" fill="url(#flowerCenter)" />
+          </g>
+
+          <!-- Right Soft Rose Flower -->
+          <g class="flower flower-right" transform="translate(298, 128)">
+            <g class="petals-outer">
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalRose)" transform="rotate(18)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalRose)" transform="rotate(90)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalRose)" transform="rotate(162)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalRose)" transform="rotate(234)" />
+              <ellipse cx="0" cy="-22" rx="13" ry="22" fill="url(#petalRose)" transform="rotate(306)" />
+            </g>
+            <circle class="center-core" cx="0" cy="0" r="7.5" fill="url(#flowerCenter)" />
+          </g>
+
+          <!-- Small Side Buds -->
+          <g class="flower flower-bud-left" transform="translate(82, 180)">
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalPink)" transform="rotate(0)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalPink)" transform="rotate(90)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalPink)" transform="rotate(180)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalPink)" transform="rotate(270)" />
+            <circle cx="0" cy="0" r="4.5" fill="url(#flowerCenter)" />
+          </g>
+
+          <g class="flower flower-bud-right" transform="translate(340, 178)">
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalLavender)" transform="rotate(45)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalLavender)" transform="rotate(135)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalLavender)" transform="rotate(225)" />
+            <ellipse cx="0" cy="-12" rx="8" ry="12" fill="url(#petalLavender)" transform="rotate(315)" />
+            <circle cx="0" cy="0" r="4.5" fill="url(#flowerCenter)" />
+          </g>
+
+          <!-- Subtle sparkles around the bouquet -->
+          <circle class="sparkle sp-1" cx="164" cy="70" r="2.2" fill="#ffe4ef" />
+          <circle class="sparkle sp-2" cx="258" cy="64" r="2.6" fill="#e9d5ff" />
+          <circle class="sparkle sp-3" cx="102" cy="112" r="1.8" fill="#fbcfe8" />
+          <circle class="sparkle sp-4" cx="322" cy="108" r="2" fill="#f5d0fe" />
+          <circle class="sparkle sp-5" cx="210" cy="40" r="2.4" fill="#fef3c7" />
+        </svg>
+      </div>
+
+      <div class="welcome-content">
+        <p class="welcome-eyebrow">Sebuah Kenangan Kecil</p>
+        <h1 id="typingText" class="fade-text">Website Kenangan</h1>
+        <p id="subText" class="fade-text-sub">Tempat menyimpan cerita kita.</p>
+        <button class="btn-open" onclick="enterWebsite()">
+          <span>Lihat Cerita Kita</span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-fixed" aria-hidden="true"></div>
+    <div class="bg-aura aura-1" aria-hidden="true"></div>
+    <div class="bg-aura aura-2" aria-hidden="true"></div>
+    <div class="star-overlay" aria-hidden="true"></div>
+
+    <main id="mainContent" class="hidden-content">
+      <!-- Hero / Title, Short Message & Love Timer -->
+      <section id="hero" class="hero">
+        <div class="hero-content">
+          <div class="hero-bloom-mini" aria-hidden="true">
+            <svg viewBox="0 0 120 60" width="96" height="48" fill="none">
+              <path
+                d="M15 30 H42 M78 30 H105"
+                stroke="rgba(244,167,185,0.45)"
+                stroke-width="1"
+              />
+              <g transform="translate(60, 30)">
+                <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#f7a8c4" opacity="0.85" transform="rotate(0)" />
+                <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#f7a8c4" opacity="0.85" transform="rotate(72)" />
+                <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#c4b5fd" opacity="0.85" transform="rotate(144)" />
+                <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#f7a8c4" opacity="0.85" transform="rotate(216)" />
+                <ellipse cx="0" cy="-12" rx="6" ry="11" fill="#c4b5fd" opacity="0.85" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="4" fill="#fef3c7" />
+              </g>
+            </svg>
+          </div>
+          <h1>Us, in Time.</h1>
+          <p class="subtitle">
+            Setiap detik yang berlalu adalah cerita milik kita — mekar perlahan,
+            hangat selamanya.
+          </p>
+
+          <div class="timer-wrapper" role="timer" aria-label="Durasi bersama">
+            <div class="time-segment">
+              <span id="days">00</span>
+              <span class="label">Hari</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="hours">00</span>
+              <span class="label">Jam</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="minutes">00</span>
+              <span class="label">Menit</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="seconds">00</span>
+              <span class="label">Detik</span>
+            </div>
+          </div>
+
+          <button
+            onclick="scrollToSection('gallery')"
+            class="scroll-indicator"
+            aria-label="Scroll ke Kolase Foto"
+          >
+            <span class="scroll-text">Gulir ke bawah</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="floral-divider reveal" aria-hidden="true">
+        <span></span><i class="fas fa-spa"></i><span></span>
+      </div>
+
+      <!-- Aesthetic Scrapbook / Polaroid / Masonry Photo Collage -->
+      <section id="gallery" class="section section-wide">
+        <div class="section-header reveal">
+          <p class="section-kicker">Scrapbook Kenangan</p>
+          <h2>Momen Terindah</h2>
+          <p>
+            Kumpulan potret dan potongan waktu kecil kita — klik foto atau video
+            untuk melihat lebih dekat.
+          </p>
+        </div>
+
+        <div class="collage-filters reveal" role="tablist" aria-label="Filter media">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            Semua <span id="countAll" class="filter-count">0</span>
+          </button>
+          <button class="filter-btn" data-filter="image" role="tab" aria-selected="false">
+            Foto <span id="countImage" class="filter-count">0</span>
+          </button>
+          <button class="filter-btn" data-filter="video" role="tab" aria-selected="false">
+            Video <span id="countVideo" class="filter-count">0</span>
+          </button>
+        </div>
+
+        <div id="collageGrid" class="collage-masonry"></div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="floral-divider reveal" aria-hidden="true">
+        <span></span><i class="fas fa-music"></i><span></span>
+      </div>
+
+      <!-- Playlist Section -->
+      <section id="playlist" class="section">
+        <div class="section-header reveal">
+          <p class="section-kicker">Soundtrack Kita</p>
+          <h2>Lagu Favorit Kita</h2>
+          <p>Melodi yang selalu mengingatkanku padamu</p>
+        </div>
+
+        <div class="track-list reveal">
+          <div
+            id="track-kota"
+            class="track-item"
+            onclick="playSong('kota')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>Kota Ini Tak Sama Tanpamu</h3>
+              <p>Lagu Pembuka Kita</p>
+            </div>
+            <div class="track-duration">Audio</div>
+          </div>
+
+          <div
+            id="track-perfect"
+            class="track-item"
+            onclick="playSong('perfect')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>Perfect</h3>
+              <p>Ed Sheeran</p>
+            </div>
+            <div class="track-duration">4:23</div>
+          </div>
+
+          <div
+            id="track-thousand"
+            class="track-item"
+            onclick="playSong('thousand')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>A Thousand Years</h3>
+              <p>Christina Perri</p>
+            </div>
+            <div class="track-duration">4:45</div>
+          </div>
+
+          <div
+            id="track-allofme"
+            class="track-item"
+            onclick="playSong('allofme')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>All of Me</h3>
+              <p>John Legend</p>
+            </div>
+            <div class="track-duration">4:29</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Divider -->
+      <div class="floral-divider reveal" aria-hidden="true">
+        <span></span><i class="fas fa-heart"></i><span></span>
+      </div>
+
+      <!-- Timeline Section -->
+      <section id="stories" class="section">
+        <div class="section-header reveal">
+          <p class="section-kicker">Garis Waktu</p>
+          <h2>Jejak Kisah Kita</h2>
+          <p>
+            Dari "hai" yang sederhana, hingga "jangan pergi" yang penuh makna.
+            Ini adalah garis waktu favoritku.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-box left reveal">
+            <div class="box-content">
+              <h3><i class="fas fa-comments"></i> Notifikasi Pertama</h3>
+              <p>
+                Berawal dari reply story atau pesan singkat yang canggung. Siapa
+                sangka, notifikasi darimu hari itu adalah awal dari skenario
+                terindah yang disiapkan semesta untukku.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box right reveal">
+            <div class="box-content">
+              <h3><i class="fas fa-coffee"></i> Tatap Muka Pertama</h3>
+              <p>
+                Jantung berdebar lebih cepat dari biasanya. Di kedai kopi itu,
+                aku melihat senyummu secara langsung untuk pertama kalinya.
+                Detik itu aku tahu, aku ingin melihat senyum itu setiap hari.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box left reveal">
+            <div class="box-content">
+              <h3><i class="fas fa-moon"></i> Percakapan Tengah Malam</h3>
+              <p>
+                Malam itu, kita bicara tentang mimpi, ketakutan, dan masa depan
+                hingga larut. Di sana aku sadar, kamu bukan sekadar pacar, tapi
+                juga rumah tempatku pulang dan berbagi segala rasa.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box right reveal">
+            <div class="box-content">
+              <h3>
+                <i class="fas fa-plane-departure"></i> Petualangan Pertama
+              </h3>
+              <p>
+                Matahari terbenam, suara ombak, dan tawa kita yang lepas.
+                Perjalanan ini mengajarkanku bahwa tujuan destinasi itu tidak
+                penting, asalkan teman perjalanannya adalah kamu.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box left reveal">
+            <div class="box-content">
+              <h3><i class="fas fa-gift"></i> Bertambah Usia Bersamamu</h3>
+              <p>
+                Meniup lilin di sampingmu terasa berbeda. Doaku sederhana:
+                Semoga di tahun-tahun berikutnya, wajahmu lah yang selalu
+                kulihat setiap kali aku membuka mata di hari bahagiaku.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Section -->
+      <section class="section closing-section reveal">
+        <div class="closing-content">
+          <h2 class="gradient-text-big">
+            Setiap kenangan kita<br />tersimpan di sini,<br /><span
+              class="highlight-pink"
+              >selamanya</span
+            >
+          </h2>
+
+          <div class="glow-box">
+            <i
+              class="fas fa-heart heart-beat"
+              id="loveIcon"
+              onclick="createHeartShower()"
+              title="Sentuh untuk hujan bunga & hati"
+            ></i>
+            <p>
+              Terima kasih sudah menjadi bagian dari hidupku. Setiap detik
+              bersamamu adalah hadiah yang tak ternilai.
+            </p>
+            <p class="closing-hint">Klik hati di atas untuk kejutan kecil ✨</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Dibuat dengan segenap hati, untuk Kamu.</p>
+      </footer>
+    </main>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">
+        <i class="fas fa-times"></i>
+      </button>
+      <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)" aria-label="Sebelumnya">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div class="lightbox-content">
+        <div id="lightboxMedia" class="lightbox-media"></div>
+        <div class="lightbox-caption-bar">
+          <span id="lightboxCaption"></span>
+          <span id="lightboxCounter"></span>
+        </div>
+      </div>
+      <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)" aria-label="Berikutnya">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Floating Music Player -->
+    <div class="music-floater" id="playerBar">
+      <button
+        onclick="prevSong()"
+        class="btn-mini"
+        aria-label="Lagu Sebelumnya"
+      >
+        <i class="fas fa-backward-step"></i>
+      </button>
+      <div class="floater-info">
+        <div class="equalizer"><span></span><span></span><span></span></div>
+        <span id="currentSongTitle" class="song-title">Kota Ini Tak Sama Tanpamu</span>
+      </div>
+      <button
+        onclick="toggleMusic()"
+        class="btn-control"
+        aria-label="Play / Pause Musik"
+      >
+        <i class="fas fa-play" id="mainPlayIcon"></i>
+      </button>
+      <button
+        onclick="nextSong()"
+        class="btn-mini"
+        aria-label="Lagu Berikutnya"
+      >
+        <i class="fas fa-forward-step"></i>
+      </button>
+    </div>
+
+    <audio id="myAudio" loop preload="metadata">
+      <source src="myAudio/lagu-kotainitaksamatanpamu.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
