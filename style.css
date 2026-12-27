@@ -199,6 +199,73 @@ body.no-scroll {
   animation: glowPulse 4.5s ease-in-out infinite alternate;
 }
 
+/* Scattered Blooming Flowers on Opening Screen */
+.opening-flowers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.scattered-flower {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0) rotate(var(--f-rot, 0deg));
+  animation: scatterBloom var(--f-bloom-dur, 1.3s) cubic-bezier(0.16, 1, 0.3, 1)
+      var(--f-delay, 0s) forwards,
+    scatterFloat var(--f-float-dur, 6s) ease-in-out
+      calc(var(--f-delay, 0s) + var(--f-bloom-dur, 1.3s)) infinite alternate;
+  filter: drop-shadow(0 0 12px rgba(244, 114, 182, 0.35));
+  will-change: transform, opacity;
+}
+
+@keyframes scatterBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(calc(var(--f-rot, 0deg) - 45deg));
+  }
+  70% {
+    opacity: var(--f-opacity, 0.85);
+    transform: scale(1.08) rotate(calc(var(--f-rot, 0deg) + 6deg));
+  }
+  100% {
+    opacity: var(--f-opacity, 0.85);
+    transform: scale(1) rotate(var(--f-rot, 0deg));
+  }
+}
+
+@keyframes scatterFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(var(--f-rot, 0deg));
+  }
+  100% {
+    transform: translate3d(var(--f-drift-x, 12px), var(--f-drift-y, -18px), 0)
+      scale(1.06) rotate(calc(var(--f-rot, 0deg) + 18deg));
+  }
+}
+
+/* Romantic burst when entering the website */
+.burst-petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10030;
+  animation: petalBurst var(--b-dur, 1.3s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes petalBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--b-x, 120px), var(--b-y, -140px), 0)
+      scale(1.15) rotate(var(--b-rot, 240deg));
+  }
+}
+
 @keyframes glowPulse {
   0% {
     transform: translate(-50%, -50%) scale(0.9);

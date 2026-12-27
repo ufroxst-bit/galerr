@@ -94,23 +94,113 @@ function initPetals() {
     "linear-gradient(135deg, #fff1f5, #f472b6)"
   ];
 
-  const count = window.innerWidth < 600 ? 16 : 24;
+  const count = window.innerWidth < 600 ? 24 : 36;
   for (let i = 0; i < count; i++) {
     const petal = document.createElement("span");
     petal.className = "petal";
 
-    const size = Math.random() * 10 + 9;
+    const size = Math.random() * 11 + 9;
     petal.style.width = `${size}px`;
     petal.style.height = `${size * 0.72}px`;
     petal.style.left = `${Math.random() * 100}vw`;
     petal.style.background =
       petalColors[Math.floor(Math.random() * petalColors.length)];
-    petal.style.animationDuration = `${Math.random() * 9 + 11}s`;
-    petal.style.animationDelay = `${Math.random() * 10}s`;
-    petal.style.setProperty("--petal-sway", `${(Math.random() - 0.5) * 140}px`);
-    petal.style.setProperty("--petal-opacity", (Math.random() * 0.35 + 0.4).toFixed(2));
+    petal.style.animationDuration = `${Math.random() * 8 + 9}s`;
+    petal.style.animationDelay = `${Math.random() * 8}s`;
+    petal.style.setProperty("--petal-sway", `${(Math.random() - 0.5) * 160}px`);
+    petal.style.setProperty("--petal-opacity", (Math.random() * 0.35 + 0.45).toFixed(2));
 
     petalsLayer.appendChild(petal);
+  }
+}
+
+// ==================== SCATTERED OPENING FLOWERS ====================
+function createFlowerSVG(petalColor, innerColor) {
+  return `
+    <svg viewBox="0 0 60 60" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(30,30)">
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" fill="${petalColor}" transform="rotate(0)" />
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" fill="${petalColor}" transform="rotate(72)" />
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" fill="${petalColor}" transform="rotate(144)" />
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" fill="${petalColor}" transform="rotate(216)" />
+        <ellipse cx="0" cy="-14" rx="7.5" ry="13" fill="${petalColor}" transform="rotate(288)" />
+        <circle cx="0" cy="0" r="6" fill="${innerColor}" />
+      </g>
+    </svg>`;
+}
+
+function initOpeningFlowers() {
+  const layer = document.getElementById("openingFlowers");
+  if (!layer) return;
+
+  const palettes = [
+    ["#f7a8c4", "#fef3c7"],
+    ["#f472b6", "#fde68a"],
+    ["#c4b5fd", "#fef3c7"],
+    ["#fbcfe8", "#fcd34d"],
+    ["#e9d5ff", "#fde68a"]
+  ];
+
+  // Scattered positions around edges and space (leaving center readable)
+  const spots = [
+    [6, 10], [16, 22], [8, 42], [14, 66], [7, 84],
+    [24, 8], [26, 78], [34, 90], [74, 10], [84, 24],
+    [92, 12], [90, 44], [85, 68], [93, 86], [76, 82],
+    [66, 92], [48, 6], [62, 14], [36, 16], [20, 52],
+    [80, 50], [42, 88], [56, 86], [12, 30]
+  ];
+
+  const isMobile = window.innerWidth < 600;
+  const activeSpots = isMobile ? spots.filter((_, i) => i % 3 !== 2) : spots;
+
+  activeSpots.forEach(([x, y], idx) => {
+    const flower = document.createElement("div");
+    flower.className = "scattered-flower";
+    const [petalColor, innerColor] = palettes[idx % palettes.length];
+    flower.innerHTML = createFlowerSVG(petalColor, innerColor);
+
+    const size = (isMobile ? 22 : 28) + (idx % 5) * (isMobile ? 5 : 8);
+    flower.style.width = `${size}px`;
+    flower.style.height = `${size}px`;
+    flower.style.left = `${x}%`;
+    flower.style.top = `${y}%`;
+    flower.style.setProperty("--f-rot", `${(idx * 37) % 360}deg`);
+    flower.style.setProperty("--f-delay", `${(idx * 0.14).toFixed(2)}s`);
+    flower.style.setProperty("--f-bloom-dur", `${(1 + (idx % 3) * 0.25).toFixed(2)}s`);
+    flower.style.setProperty("--f-float-dur", `${(4.5 + (idx % 4) * 1.1).toFixed(2)}s`);
+    flower.style.setProperty("--f-drift-x", `${(idx % 2 === 0 ? 1 : -1) * (10 + (idx % 3) * 8)}px`);
+    flower.style.setProperty("--f-drift-y", `${-12 - (idx % 4) * 6}px`);
+    flower.style.setProperty("--f-opacity", (0.55 + (idx % 4) * 0.1).toFixed(2));
+
+    layer.appendChild(flower);
+  });
+}
+
+function triggerFlowerBurst() {
+  const colors = ["#f7a8c4", "#f472b6", "#c4b5fd", "#fbcfe8", "#e9d5ff"];
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight * 0.56;
+  const count = window.innerWidth < 600 ? 18 : 28;
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "burst-petal";
+    const size = Math.random() * 16 + 16;
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    el.style.left = `${cx - size / 2}px`;
+    el.style.top = `${cy - size / 2}px`;
+    el.innerHTML = createFlowerSVG(colors[i % colors.length], "#fef3c7");
+
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+    const dist = 120 + Math.random() * (Math.min(window.innerWidth, 700) * 0.55);
+    el.style.setProperty("--b-x", `${Math.cos(angle) * dist}px`);
+    el.style.setProperty("--b-y", `${Math.sin(angle) * dist}px`);
+    el.style.setProperty("--b-rot", `${(Math.random() - 0.5) * 420}deg`);
+    el.style.setProperty("--b-dur", `${(0.9 + Math.random() * 0.6).toFixed(2)}s`);
+
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1700);
   }
 }
 
@@ -133,6 +223,7 @@ const textInterval = setInterval(changeText, 3400);
 
 function enterWebsite() {
   clearInterval(textInterval);
+  triggerFlowerBurst();
 
   const welcome = document.getElementById("welcomeScreen");
   const main = document.getElementById("mainContent");
@@ -506,6 +597,7 @@ function scrollToSection(id) {
 // ==================== INIT ====================
 document.addEventListener("DOMContentLoaded", () => {
   initPetals();
+  initOpeningFlowers();
   updateFilterCounts();
   renderCollage("all");
   setupFilters();
