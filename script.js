@@ -653,6 +653,39 @@ function initMotionGraphics() {
       { passive: true }
     );
   }
+  // 3. Automatic Zoom-and-Return Spotlight on visible collage photos
+  let hoveredCard = false;
+  const grid = document.getElementById("collageGrid");
+  if (grid) {
+    grid.addEventListener("mouseenter", () => { hoveredCard = true; });
+    grid.addEventListener("mouseleave", () => { hoveredCard = false; });
+  }
+
+  let lastSpotIdx = -1;
+  setInterval(() => {
+    if (hoveredCard || lightbox.classList.contains("open")) return;
+    const cards = Array.from(document.querySelectorAll(".collage-card"));
+    if (!cards.length) return;
+
+    // Only pick cards currently visible in viewport
+    const visible = cards.filter(c => {
+      const r = c.getBoundingClientRect();
+      return r.bottom > 80 && r.top < window.innerHeight - 80;
+    });
+    if (!visible.length) return;
+
+    let pickIdx = Math.floor(Math.random() * visible.length);
+    if (visible.length > 1 && pickIdx === lastSpotIdx) {
+      pickIdx = (pickIdx + 1) % visible.length;
+    }
+    lastSpotIdx = pickIdx;
+
+    const target = visible[pickIdx];
+    target.classList.remove("mg-zoom-return");
+    void target.offsetWidth;
+    target.classList.add("mg-zoom-return");
+    setTimeout(() => target.classList.remove("mg-zoom-return"), 2500);
+  }, 2800);
 }
 
 // ==================== INIT ====================
