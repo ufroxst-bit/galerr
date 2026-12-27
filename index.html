@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Perjalanan Kita</title>
+    <title>Kenangan di 2026</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,6 +17,9 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Top Scroll Progress Bar -->
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
     <!-- Ambient Falling Petals Layer -->
     <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
 
@@ -199,9 +202,9 @@
       </div>
 
       <div class="welcome-content">
-        <p class="welcome-eyebrow">Sebuah Kenangan Kecil</p>
-        <h1 id="typingText" class="fade-text">Website Kenangan</h1>
-        <p id="subText" class="fade-text-sub">Tempat menyimpan cerita kita.</p>
+        <p class="welcome-eyebrow">Kenangan di 2026</p>
+        <h1 id="typingText" class="fade-text">Kenangan di 2026</h1>
+        <p id="subText" class="fade-text-sub">Tempat menyimpan semua cerita kita sepanjang tahun ini.</p>
         <button class="btn-open" onclick="enterWebsite()">
           <span>Lihat Cerita Kita</span>
           <i class="fas fa-arrow-right"></i>
@@ -217,6 +220,29 @@
     <main id="mainContent" class="hidden-content">
       <!-- Hero / Title, Short Message & Love Timer -->
       <section id="hero" class="hero">
+        <!-- Motion Graphics Orbiting Rings -->
+        <div class="mg-orbit-wrap" aria-hidden="true">
+          <svg class="mg-orbit-svg" viewBox="0 0 600 600" fill="none">
+            <circle class="mg-ring mg-ring-1" cx="300" cy="300" r="245" stroke="url(#mgGrad1)" stroke-width="1" stroke-dasharray="14 10" />
+            <circle class="mg-ring mg-ring-2" cx="300" cy="300" r="198" stroke="url(#mgGrad2)" stroke-width="1.2" stroke-dasharray="4 14" />
+            <ellipse class="mg-ring mg-ring-3" cx="300" cy="300" rx="275" ry="120" stroke="rgba(247,168,196,0.22)" stroke-width="1" transform="rotate(-18 300 300)" />
+            <circle class="mg-node mg-node-1" cx="545" cy="300" r="4.5" fill="#f7a8c4" />
+            <circle class="mg-node mg-node-2" cx="55" cy="300" r="3.5" fill="#c4b5fd" />
+            <circle class="mg-node mg-node-3" cx="300" cy="55" r="4" fill="#fde68a" />
+            <defs>
+              <linearGradient id="mgGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7a8c4" stop-opacity="0.45" />
+                <stop offset="50%" stop-color="#c4b5fd" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#f472b6" stop-opacity="0.45" />
+              </linearGradient>
+              <linearGradient id="mgGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#f7a8c4" stop-opacity="0.18" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
         <div class="hero-content">
           <div class="hero-bloom-mini" aria-hidden="true">
             <svg viewBox="0 0 120 60" width="96" height="48" fill="none">
@@ -235,10 +261,10 @@
               </g>
             </svg>
           </div>
-          <h1>Us, in Time.</h1>
+          <h1>Kenangan 2026.</h1>
           <p class="subtitle">
-            Setiap detik yang berlalu adalah cerita milik kita — mekar perlahan,
-            hangat selamanya.
+            Setiap detik di 2026 bersama kita selalu jadi cerita favorit yang
+            nggak pengen dilupain.
           </p>
 
           <div class="timer-wrapper" role="timer" aria-label="Durasi bersama">
@@ -381,33 +407,33 @@
       <!-- Timeline Section -->
       <section id="stories" class="section">
         <div class="section-header reveal">
-          <p class="section-kicker">Garis Waktu</p>
+          <p class="section-kicker">Cerita di 2026</p>
           <h2>Jejak Kisah Kita</h2>
           <p>
-            Dari "hai" yang sederhana, hingga "jangan pergi" yang penuh makna.
-            Ini adalah garis waktu favoritku.
+            Tentang kita yang penuh tawa, perhatian, dan momen yang nggak
+            pengen dilupain.
           </p>
         </div>
 
         <div class="timeline">
           <div class="timeline-box left reveal">
             <div class="box-content">
-              <h3><i class="fas fa-comments"></i> Notifikasi Pertama</h3>
+              <h3><i class="fas fa-comments"></i> Obrolan Awal yang Nyambung</h3>
               <p>
-                Berawal dari reply story atau pesan singkat yang canggung. Siapa
-                sangka, notifikasi darimu hari itu adalah awal dari skenario
-                terindah yang disiapkan semesta untukku.
+                Berawal dari reply story dan chat random yang nggak pernah
+                kehabisan topik. Siapa sangka, obrolan sederhana di 2026 malah
+                bikin kita jadi orang yang paling sering dicari setiap hari.
               </p>
             </div>
           </div>
 
           <div class="timeline-box right reveal">
             <div class="box-content">
-              <h3><i class="fas fa-coffee"></i> Tatap Muka Pertama</h3>
+              <h3><i class="fas fa-coffee"></i> Ketemu &amp; Ketawa Bareng</h3>
               <p>
-                Jantung berdebar lebih cepat dari biasanya. Di kedai kopi itu,
-                aku melihat senyummu secara langsung untuk pertama kalinya.
-                Detik itu aku tahu, aku ingin melihat senyum itu setiap hari.
+                Setiap kali jalan bareng rasanya selalu ringan dan seru. Nggak
+                perlu jaim, nggak perlu canggung — cukup ditemani senyum dan
+                candaan receh yang bikin waktu terasa cepat banget.
               </p>
             </div>
           </div>
@@ -416,9 +442,9 @@
             <div class="box-content">
               <h3><i class="fas fa-moon"></i> Percakapan Tengah Malam</h3>
               <p>
-                Malam itu, kita bicara tentang mimpi, ketakutan, dan masa depan
-                hingga larut. Di sana aku sadar, kamu bukan sekadar pacar, tapi
-                juga rumah tempatku pulang dan berbagi segala rasa.
+                Malam-malam di 2026 yang diisi cerita tentang mimpi, hal random,
+                sampai keluh kesah. Di situ aku sadar, kita udah jadi rumah
+                tempat pulang dan berbagi segala rasa.
               </p>
             </div>
           </div>
@@ -426,23 +452,23 @@
           <div class="timeline-box right reveal">
             <div class="box-content">
               <h3>
-                <i class="fas fa-plane-departure"></i> Petualangan Pertama
+                <i class="fas fa-plane-departure"></i> Jalan-Jalan Berdua
               </h3>
               <p>
-                Matahari terbenam, suara ombak, dan tawa kita yang lepas.
-                Perjalanan ini mengajarkanku bahwa tujuan destinasi itu tidak
-                penting, asalkan teman perjalanannya adalah kamu.
+                Nggak peduli mau ke mana tujuannya, yang penting perjalanannya
+                bareng kamu. Dari foto-foto spontan sampai tawa lepas, semua
+                jadi bagian paling seru dari 2026 kita.
               </p>
             </div>
           </div>
 
           <div class="timeline-box left reveal">
             <div class="box-content">
-              <h3><i class="fas fa-gift"></i> Bertambah Usia Bersamamu</h3>
+              <h3><i class="fas fa-gift"></i> Terima Kasih untuk 2026</h3>
               <p>
-                Meniup lilin di sampingmu terasa berbeda. Doaku sederhana:
-                Semoga di tahun-tahun berikutnya, wajahmu lah yang selalu
-                kulihat setiap kali aku membuka mata di hari bahagiaku.
+                Terima kasih sudah hadir dan bikin tahun 2026 jauh lebih
+                berwarna. Semoga cerita kita tetap hangat, seru, dan terus
+                berlanjut ke tahun-tahun berikutnya.
               </p>
             </div>
           </div>
@@ -453,9 +479,9 @@
       <section class="section closing-section reveal">
         <div class="closing-content">
           <h2 class="gradient-text-big">
-            Setiap kenangan kita<br />tersimpan di sini,<br /><span
+            Semua kenangan di 2026<br />tersimpan di sini,<br /><span
               class="highlight-pink"
-              >selamanya</span
+              >bareng kamu</span
             >
           </h2>
 
@@ -467,8 +493,8 @@
               title="Sentuh untuk hujan bunga & hati"
             ></i>
             <p>
-              Terima kasih sudah menjadi bagian dari hidupku. Setiap detik
-              bersamamu adalah hadiah yang tak ternilai.
+              Terima kasih sudah selalu ada di setiap momen kita sepanjang 2026.
+              Nyaman, hangat, dan nggak tergantikan.
             </p>
             <p class="closing-hint">Klik hati di atas untuk kejutan kecil ✨</p>
           </div>
@@ -476,7 +502,7 @@
       </section>
 
       <footer>
-        <p>Dibuat dengan segenap hati, untuk Kamu.</p>
+        <p>Kenangan di 2026 — dibuat khusus untuk Kamu.</p>
       </footer>
     </main>
 

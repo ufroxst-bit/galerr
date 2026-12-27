@@ -108,6 +108,20 @@ body.no-scroll {
   pointer-events: none;
 }
 
+/* ==================== SCROLL PROGRESS BAR ==================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--soft-rose), var(--primary-pink), var(--soft-lavender));
+  box-shadow: 0 0 12px rgba(244, 114, 182, 0.75);
+  z-index: 10040;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 /* ==================== FALLING / FLOATING PETALS ==================== */
 .petals-layer {
   position: fixed;
@@ -1444,6 +1458,238 @@ footer {
 }
 .music-playing .equalizer span:nth-child(3) {
   animation-delay: 0.36s;
+}
+
+/* ==================== MOTION GRAPHICS ORBITS & KINETIC ENTRANCE ==================== */
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.mg-orbit-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(640px, 94vw);
+  height: min(640px, 94vw);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+.mg-orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mg-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mg-ring-1 {
+  animation: orbitSpin 38s linear infinite;
+}
+
+.mg-ring-2 {
+  animation: orbitSpinReverse 26s linear infinite;
+}
+
+.mg-ring-3 {
+  animation: orbitTilt 12s ease-in-out infinite alternate;
+}
+
+.mg-node {
+  animation: nodePulse 2.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px rgba(247, 168, 196, 0.9));
+}
+
+.mg-node-2 {
+  animation-delay: 0.8s;
+}
+
+.mg-node-3 {
+  animation-delay: 1.5s;
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orbitTilt {
+  from {
+    opacity: 0.45;
+    transform: rotate(-22deg) scale(0.96);
+  }
+  to {
+    opacity: 0.9;
+    transform: rotate(-12deg) scale(1.04);
+  }
+}
+
+@keyframes nodePulse {
+  from {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* Kinetic Hero Entrance when page shows */
+.show-content .hero-bloom-mini {
+  animation: mgPopIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+    gentleFloat 4s ease-in-out 0.9s infinite alternate;
+}
+
+.show-content .hero h1 {
+  animation: mgTitleReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.show-content .hero .subtitle {
+  animation: mgSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.show-content .timer-wrapper {
+  animation: mgPopIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.58s both;
+}
+
+.show-content .scroll-indicator {
+  animation: mgSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both,
+    bounce 2.2s 1.7s infinite;
+}
+
+@keyframes mgTitleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+    letter-spacing: 0.12em;
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0;
+    filter: blur(0);
+  }
+}
+
+@keyframes mgSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes mgPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Seconds tick pulse */
+.digit-tick {
+  display: inline-block;
+  animation: digitTick 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes digitTick {
+  0% {
+    transform: translateY(-6px) scale(1.12);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Animated gradient sheen on closing big headline */
+.gradient-text-big .highlight-pink {
+  background-size: 200% auto;
+  animation: mgShimmer 4.5s linear infinite;
+}
+
+@keyframes mgShimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* Collage card entrance pop */
+.collage-card {
+  animation: cardMotionIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0s) backwards;
+}
+
+@keyframes cardMotionIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92) rotate(calc(var(--tilt, 0deg) * 1.6));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+  }
+}
+
+/* Subtle cursor sparkle dot */
+.mg-spark {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(circle, #fff5f8 0%, var(--soft-rose) 55%, transparent 100%);
+  animation: sparkFade 0.7s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes sparkFade {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(0.2);
+  }
+}
+
+/* Directional Timeline Reveals */
+.timeline-box.left.reveal {
+  transform: translateX(-38px) translateY(16px);
+}
+
+.timeline-box.right.reveal {
+  transform: translateX(38px) translateY(16px);
+}
+
+.timeline-box.reveal.active {
+  transform: translateX(0) translateY(0);
 }
 
 /* ==================== SCROLL REVEAL ==================== */

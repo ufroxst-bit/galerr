@@ -1,7 +1,7 @@
 const welcomeTexts = [
-  { main: "Website Kenangan", sub: "Tempat menyimpan cerita kita." },
-  { main: "Untuk Kenangan Indah", sub: "Semua momen spesial tersimpan di sini." },
-  { main: "Untuk Aku dan Kamu", sub: "Terima kasih sudah menjadi bagian dari hidupku." }
+  { main: "Kenangan di 2026", sub: "Tempat menyimpan semua cerita kita sepanjang tahun ini." },
+  { main: "Cerita Kita", sub: "Selalu nyaman apa adanya di setiap momen." },
+  { main: "Untuk Aku dan Kamu", sub: "Terima kasih sudah jadi rumah ternyaman di 2026." }
 ];
 
 let textIndex = 0;
@@ -259,7 +259,8 @@ function enterWebsite() {
 }
 
 // ==================== LOVE TIMER ====================
-const startDate = new Date("2023-02-14T00:00:00").getTime();
+// Menghitung perjalanan kenangan sejak awal 2026 (bisa diubah ke tanggal spesial kalian)
+const startDate = new Date("2026-01-01T00:00:00").getTime();
 
 function updateTimer() {
   const now = new Date().getTime();
@@ -271,10 +272,17 @@ function updateTimer() {
   const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
   const pad = n => (n < 10 ? "0" + n : String(n));
+  const secEl = document.getElementById("seconds");
+  const newSec = pad(seconds);
   document.getElementById("days").innerText = pad(days);
   document.getElementById("hours").innerText = pad(hours);
   document.getElementById("minutes").innerText = pad(minutes);
-  document.getElementById("seconds").innerText = pad(seconds);
+  if (secEl && secEl.innerText !== newSec) {
+    secEl.innerText = newSec;
+    secEl.classList.remove("digit-tick");
+    void secEl.offsetWidth;
+    secEl.classList.add("digit-tick");
+  }
 }
 updateTimer();
 setInterval(updateTimer, 1000);
@@ -339,6 +347,7 @@ function renderCollage(filter = "all") {
     card.style.setProperty("--tilt", `${tilt}deg`);
     card.style.setProperty("--ratio", ratio);
     card.style.setProperty("--tape-rot", `${tapeRot}deg`);
+    card.style.setProperty("--card-delay", `${Math.min(idx * 0.04, 0.72).toFixed(2)}s`);
 
     const mediaWrap = document.createElement("div");
     mediaWrap.className = "collage-media-wrap";
@@ -594,10 +603,63 @@ function scrollToSection(id) {
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
 
+// ==================== MOTION GRAPHICS INTERACTIONS ====================
+function initMotionGraphics() {
+  // 1. Scroll progress bar
+  const progressBar = document.getElementById("scrollProgress");
+  if (progressBar) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0;
+        progressBar.style.width = `${pct.toFixed(1)}%`;
+      },
+      { passive: true }
+    );
+  }
+
+  // 2. Subtle desktop parallax for background aura & cursor sparkle trail
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const aura1 = document.querySelector(".aura-1");
+    const aura2 = document.querySelector(".aura-2");
+    let lastSpark = 0;
+
+    document.addEventListener(
+      "mousemove",
+      e => {
+        const nx = e.clientX / window.innerWidth - 0.5;
+        const ny = e.clientY / window.innerHeight - 0.5;
+        if (aura1) {
+          aura1.style.transform = `translate(${nx * -34}px, ${ny * -28}px)`;
+        }
+        if (aura2) {
+          aura2.style.transform = `translate(${nx * 36}px, ${ny * 30}px)`;
+        }
+
+        const now = performance.now();
+        if (now - lastSpark > 75) {
+          lastSpark = now;
+          const spark = document.createElement("span");
+          spark.className = "mg-spark";
+          spark.style.left = `${e.clientX}px`;
+          spark.style.top = `${e.clientY}px`;
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 700);
+        }
+      },
+      { passive: true }
+    );
+  }
+}
+
 // ==================== INIT ====================
 document.addEventListener("DOMContentLoaded", () => {
   initPetals();
   initOpeningFlowers();
+  initMotionGraphics();
   updateFilterCounts();
   renderCollage("all");
   setupFilters();
